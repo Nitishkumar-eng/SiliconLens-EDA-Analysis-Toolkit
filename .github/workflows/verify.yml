@@ -36,7 +36,8 @@ jobs:
       - run: apt-get update && apt-get install -y git make python3 yosys=0.52-2
       - uses: actions/checkout@v4
       - run: |
+          sha256sum examples/grid/* examples/portfolio.json > /tmp/expected.sha256
           make sweep
           make test
           make demo
-          git diff --exit-code -- examples/grid examples/portfolio.json
+          sha256sum -c /tmp/expected.sha256
