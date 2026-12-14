@@ -1,0 +1,853 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>SiliconLens · Engineering review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f7;color:#17334a;font:15px/1.55 system-ui,sans-serif}
+header{background:#102b40;color:white;padding:32px 0 58px}main,header>div{width:min(1140px,92%);margin:auto}
+h1{font-size:clamp(28px,5vw,46px);letter-spacing:-1.6px;margin:6px 0}h2{margin:28px 0 10px;font-size:21px}
+h3,p{margin:6px 0}small,label{font:600 12px monospace;letter-spacing:1px;text-transform:uppercase}
+header small{color:#60e4cf}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:14px}
+section,article{background:white;border-radius:13px;border:1px solid #dbe4e9;padding:17px;overflow:auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-34px}
+strong{display:block;font-size:28px}b,a{color:#007669}.warn+.grid{margin-top:12px}.warn{color:#ac3917;background:#fff2e8}.muted{color:#526780}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{padding:9px 10px;border-bottom:1px solid #e0e9ed}th{color:#4a6174;font-size:12px}
+svg{width:100%;max-height:225px}text{font:12px monospace;fill:#40566d}
+input,button{padding:10px 14px;border-radius:8px;border:1px solid #b7c9d5;background:white;color:#12354a}
+summary,button{cursor:pointer}details{border-bottom:1px solid #dbe4e9;padding:12px 0;overflow-wrap:anywhere}
+summary span{color:#486681;font-size:13px;margin-left:12px}pre{white-space:pre-wrap;word-break:break-word}
+@media(max-width:650px){.stats{grid-template-columns:1fr 1fr}section,article{padding:12px}summary span{display:block}}
+@media print{header{background:white;color:black}.stats{margin:0}button,input,label{display:none}article,tr,details{break-inside:avoid}section{overflow:visible}}
+</style><header><div><small>SiliconLens / Engineering review</small><h1>Implementation &amp; verification</h1>
+Source records · Matched comparisons · Experiment history</div></header><main><div class="stats">
+<article><small>Repositories</small><strong>11</strong></article>
+<article><small>Records</small><strong>26</strong></article>
+<article><small>Paths</small><strong>6</strong></article>
+<article><small>Alerts</small><strong>1</strong></article>
+</div><h2>Decision log</h2>
+<article class="warn">Operand isolation · Power (mW) +3.513%</article>
+<div class="grid">
+<article><h3>Baseline → Operand isolation</h3>
+        <table><tr><th>Metric</th><th>Before</th><th>After</th><th>Change</th><th>Limit</th></tr>
+<tr class=""><td>Area (µm²)</td><td>11,410</td><td>11,369</td>
+            <td>-0.3593 %</td><td>2 %</td></tr>
+<tr class="warn"><td>Power (mW)</td><td>0.8029834</td><td>0.8311893</td>
+            <td>+3.513 %</td><td>2 %</td></tr>
+<tr class=""><td>Setup slack (ns)</td><td>6.7374</td><td>6.7202</td>
+            <td>-0.0172 ns</td><td>0.05 ns</td></tr>
+<tr class=""><td>Hold slack (ns)</td><td>0.0093</td><td>0.008</td>
+            <td>-0.0013 ns</td><td>0.005 ns</td></tr>
+</table></article>
+<article><h3>Fixed packets → Compact packets</h3>
+        <table><tr><th>Metric</th><th>Before</th><th>After</th><th>Change</th><th>Limit</th></tr>
+<tr class=""><td>Cycles</td><td>41,904</td><td>35,295</td>
+            <td>-15.77 %</td><td>2 %</td></tr>
+<tr class=""><td>Stalled core-cycles</td><td>117,060</td><td>90,440</td>
+            <td>-22.74 %</td><td>2 %</td></tr>
+</table></article>
+</div>
+<h2>Pareto analysis</h2><div class="grid">
+<article><h3>NoC</h3><p class="muted">Objectives · Area (µm²) / Period (ns)</p>
+<svg viewBox="0 0 460 200" role="img" aria-label="area_um2 versus period_ns">
+    <path d="M88 28V156H422 M88 28H422 M88 92H422" stroke="#d2dee2" fill="none"/>
+    <text x="12" y="15">Period (ns)</text><text x="12" y="34">3.17879</text>
+    <text x="12" y="151">2.66876</text><text x="88" y="179">9,946.804</text>
+    <text x="422" y="179" text-anchor="end">36,496.264</text>
+    <text x="255" y="197" text-anchor="middle">Area (µm²)</text><circle cx="99.0" cy="145.0" r="6" fill="#087f70"><title>Router virtual_channels=1 depth=2 · 9,946.804 / 2.66876</title></circle><circle cx="131.40773469592224" cy="135.80348214810886" r="6" fill="#647a98"><title>Router virtual_channels=1 depth=4 · 12,740.336 / 2.71301</title></circle><circle cx="197.78773669972946" cy="139.08097562888457" r="6" fill="#647a98"><title>Router virtual_channels=1 depth=8 · 18,462.262 / 2.69724</title></circle><circle cx="205.46227832882477" cy="49.13799188283039" r="6" fill="#647a98"><title>Router virtual_channels=2 depth=2 · 19,123.804 / 3.13001</title></circle><circle cx="407.0" cy="39.68376370017445" r="6" fill="#647a98"><title>Router virtual_channels=2 depth=8 · 36,496.264 / 3.1755</title></circle><circle cx="272.66929165414285" cy="39.0" r="6" fill="#647a98"><title>Router virtual_channels=2 depth=4 · 24,917.018 / 3.17879</title></circle></svg>
+<b>Frontier · Router virtual_channels=1 depth=2</b></article>
+<article><h3>INT8</h3><p class="muted">Objectives · Area (µm²) / Power (mW) / Setup slack (ns)</p>
+<svg viewBox="0 0 460 200" role="img" aria-label="area_um2 versus power_mw">
+    <path d="M88 28V156H422 M88 28H422 M88 92H422" stroke="#d2dee2" fill="none"/>
+    <text x="12" y="15">Power (mW)</text><text x="12" y="34">0.8311893</text>
+    <text x="12" y="151">0.8029834</text><text x="88" y="179">11,369</text>
+    <text x="422" y="179" text-anchor="end">11,410</text>
+    <text x="255" y="197" text-anchor="middle">Area (µm²)</text><circle cx="407.0" cy="145.0" r="6" fill="#087f70"><title>Baseline · 11,410 / 0.8029834</title></circle><circle cx="99.0" cy="39.0" r="6" fill="#087f70"><title>Operand isolation · 11,369 / 0.8311893</title></circle></svg>
+<b>Frontier · Baseline, Operand isolation</b></article>
+</div>
+<h2>Critical paths</h2><section><table><tr><th>Run / group</th><th>Check</th><th>Slack (ns)</th><th>Start → End</th><th>Largest reported step</th></tr>
+<tr class=""><td>Operand isolation / core</td>
+            <td>Hold</td><td>0.008</td>
+            <td>lane[2].output_byte[7]$_SDFFE_PN0P_ → lane[2].output_byte[7]$_SDFFE_PN0P_</td><td>0.0859 ns · lane[2].output_byte[7]$_SDFFE_PN0P_/Q (DFF_X1)</td></tr>
+<tr class=""><td>Baseline / core</td>
+            <td>Hold</td><td>0.0093</td>
+            <td>out_valid$_SDFFE_PN0P_ → out_valid$_SDFFE_PN0P_</td><td>0.0862 ns · out_valid$_SDFFE_PN0P_/Q (DFF_X1)</td></tr>
+<tr class=""><td>Operand isolation / core</td>
+            <td>Setup</td><td>6.7202</td>
+            <td>w_reg[8]$_SDFFE_PN0P_ → lane[1].output_byte[0]$_SDFFE_PN0P_</td><td>0.1665 ns · _10908_/ZN (NOR4_X1)</td></tr>
+<tr class=""><td>Baseline / core</td>
+            <td>Setup</td><td>6.7374</td>
+            <td>x_reg[23]$_SDFFE_PN0P_ → lane[1].output_byte[3]$_SDFFE_PN0P_</td><td>0.188 ns · x_reg[23]$_SDFFE_PN0P_/Q (DFF_X1)</td></tr>
+<tr class=""><td>2 VC × 4 slots / core</td>
+            <td>Setup</td><td>6.82121</td>
+            <td>y[1] (input port clocked by core) → give[3] (output port clocked by core)</td><td>0.5 ns · input external delay</td></tr>
+<tr class=""><td>Cache placement / core</td>
+            <td>Setup</td><td>7.20036</td>
+            <td>_77088_ (rising edge-triggered flip-flop clocked by core) → _76878_ (rising edge-triggered flip-flop clocked by core)</td><td>0.18029 ns · _53506_/Z (BUF_X1)</td></tr>
+</table></section>
+<h2>Experiment ledger</h2><section><label for="q">Filter </label><input id="q" placeholder="Project, metric or commit">
+    <button onclick="window.print()">Print / PDF</button>
+<details><summary><b>sync_fifo</b> / sync_fifo 8 × 4
+        <span>cells 115</span></summary><a href="https://github.com/Nitishkumar-eng/Synchronous-FIFO/blob/905ee81fbe881f7ed37d5579e5a05e8c7895df28/sync_fifo.v">Nitishkumar-eng/Synchronous-FIFO @ 905ee81fb</a>
+        <pre>{
+  &quot;id&quot;: &quot;sync_fifo 8 × 4&quot;,
+  &quot;repo&quot;: &quot;Nitishkumar-eng/Synchronous-FIFO&quot;,
+  &quot;commit&quot;: &quot;905ee81fbe881f7ed37d5579e5a05e8c7895df28&quot;,
+  &quot;path&quot;: &quot;sync_fifo.v&quot;,
+  &quot;design&quot;: &quot;sync_fifo&quot;,
+  &quot;stage&quot;: &quot;generic synthesis&quot;,
+  &quot;file&quot;: &quot;grid/w8d4.txt&quot;,
+  &quot;tools&quot;: {
+    &quot;Yosys&quot;: &quot;Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)&quot;
+  },
+  &quot;parameters&quot;: {
+    &quot;DATA_WIDTH&quot;: 8,
+    &quot;DEPTH&quot;: 4
+  },
+  &quot;sha256&quot;: &quot;3fe9bcecdb1b4ab858012d096bc9fa9b545b5946df45293e2781ae178579471a&quot;,
+  &quot;rtl_sha256&quot;: &quot;8e5b34f56a06552e33ca0da2ca65dce0acd4cc83064759a42b34f99a78c21a5a&quot;,
+  &quot;script_sha256&quot;: &quot;14ada26d60409ce6c2c9bdd052efccf78f2221323f2a9ab440f4ce48631dffb6&quot;,
+  &quot;metrics&quot;: {
+    &quot;cells&quot;: 115.0
+  },
+  &quot;paths&quot;: []
+}</pre></details>
+<details><summary><b>sync_fifo</b> / sync_fifo 8 × 8
+        <span>cells 211</span></summary><a href="https://github.com/Nitishkumar-eng/Synchronous-FIFO/blob/905ee81fbe881f7ed37d5579e5a05e8c7895df28/sync_fifo.v">Nitishkumar-eng/Synchronous-FIFO @ 905ee81fb</a>
+        <pre>{
+  &quot;id&quot;: &quot;sync_fifo 8 × 8&quot;,
+  &quot;repo&quot;: &quot;Nitishkumar-eng/Synchronous-FIFO&quot;,
+  &quot;commit&quot;: &quot;905ee81fbe881f7ed37d5579e5a05e8c7895df28&quot;,
+  &quot;path&quot;: &quot;sync_fifo.v&quot;,
+  &quot;design&quot;: &quot;sync_fifo&quot;,
+  &quot;stage&quot;: &quot;generic synthesis&quot;,
+  &quot;file&quot;: &quot;grid/w8d8.txt&quot;,
+  &quot;tools&quot;: {
+    &quot;Yosys&quot;: &quot;Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)&quot;
+  },
+  &quot;parameters&quot;: {
+    &quot;DATA_WIDTH&quot;: 8,
+    &quot;DEPTH&quot;: 8
+  },
+  &quot;sha256&quot;: &quot;74e43ffebca5af48b265138370e4130acef85ae4fa6b64051a798136c27bd14f&quot;,
+  &quot;rtl_sha256&quot;: &quot;8e5b34f56a06552e33ca0da2ca65dce0acd4cc83064759a42b34f99a78c21a5a&quot;,
+  &quot;script_sha256&quot;: &quot;14ada26d60409ce6c2c9bdd052efccf78f2221323f2a9ab440f4ce48631dffb6&quot;,
+  &quot;metrics&quot;: {
+    &quot;cells&quot;: 211.0
+  },
+  &quot;paths&quot;: []
+}</pre></details>
+<details><summary><b>sync_fifo</b> / sync_fifo 8 × 16
+        <span>cells 379</span></summary><a href="https://github.com/Nitishkumar-eng/Synchronous-FIFO/blob/905ee81fbe881f7ed37d5579e5a05e8c7895df28/sync_fifo.v">Nitishkumar-eng/Synchronous-FIFO @ 905ee81fb</a>
+        <pre>{
+  &quot;id&quot;: &quot;sync_fifo 8 × 16&quot;,
+  &quot;repo&quot;: &quot;Nitishkumar-eng/Synchronous-FIFO&quot;,
+  &quot;commit&quot;: &quot;905ee81fbe881f7ed37d5579e5a05e8c7895df28&quot;,
+  &quot;path&quot;: &quot;sync_fifo.v&quot;,
+  &quot;design&quot;: &quot;sync_fifo&quot;,
+  &quot;stage&quot;: &quot;generic synthesis&quot;,
+  &quot;file&quot;: &quot;grid/w8d16.txt&quot;,
+  &quot;tools&quot;: {
+    &quot;Yosys&quot;: &quot;Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)&quot;
+  },
+  &quot;parameters&quot;: {
+    &quot;DATA_WIDTH&quot;: 8,
+    &quot;DEPTH&quot;: 16
+  },
+  &quot;sha256&quot;: &quot;fd4371941208304b29fb28308cbf7c01b5de125b48493ecb78c1daa829b13dab&quot;,
+  &quot;rtl_sha256&quot;: &quot;8e5b34f56a06552e33ca0da2ca65dce0acd4cc83064759a42b34f99a78c21a5a&quot;,
+  &quot;script_sha256&quot;: &quot;14ada26d60409ce6c2c9bdd052efccf78f2221323f2a9ab440f4ce48631dffb6&quot;,
+  &quot;metrics&quot;: {
+    &quot;cells&quot;: 379.0
+  },
+  &quot;paths&quot;: []
+}</pre></details>
+<details><summary><b>sync_fifo</b> / sync_fifo 16 × 4
+        <span>cells 179</span></summary><a href="https://github.com/Nitishkumar-eng/Synchronous-FIFO/blob/905ee81fbe881f7ed37d5579e5a05e8c7895df28/sync_fifo.v">Nitishkumar-eng/Synchronous-FIFO @ 905ee81fb</a>
+        <pre>{
+  &quot;id&quot;: &quot;sync_fifo 16 × 4&quot;,
+  &quot;repo&quot;: &quot;Nitishkumar-eng/Synchronous-FIFO&quot;,
+  &quot;commit&quot;: &quot;905ee81fbe881f7ed37d5579e5a05e8c7895df28&quot;,
+  &quot;path&quot;: &quot;sync_fifo.v&quot;,
+  &quot;design&quot;: &quot;sync_fifo&quot;,
+  &quot;stage&quot;: &quot;generic synthesis&quot;,
+  &quot;file&quot;: &quot;grid/w16d4.txt&quot;,
+  &quot;tools&quot;: {
+    &quot;Yosys&quot;: &quot;Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)&quot;
+  },
+  &quot;parameters&quot;: {
+    &quot;DATA_WIDTH&quot;: 16,
+    &quot;DEPTH&quot;: 4
+  },
+  &quot;sha256&quot;: &quot;0e165c301384e381a40ae5c551913036e926269fcc0af536e999ae60a4c2ef59&quot;,
+  &quot;rtl_sha256&quot;: &quot;8e5b34f56a06552e33ca0da2ca65dce0acd4cc83064759a42b34f99a78c21a5a&quot;,
+  &quot;script_sha256&quot;: &quot;14ada26d60409ce6c2c9bdd052efccf78f2221323f2a9ab440f4ce48631dffb6&quot;,
+  &quot;metrics&quot;: {
+    &quot;cells&quot;: 179.0
+  },
+  &quot;paths&quot;: []
+}</pre></details>
+<details><summary><b>sync_fifo</b> / sync_fifo 16 × 8
+        <span>cells 339</span></summary><a href="https://github.com/Nitishkumar-eng/Synchronous-FIFO/blob/905ee81fbe881f7ed37d5579e5a05e8c7895df28/sync_fifo.v">Nitishkumar-eng/Synchronous-FIFO @ 905ee81fb</a>
+        <pre>{
+  &quot;id&quot;: &quot;sync_fifo 16 × 8&quot;,
+  &quot;repo&quot;: &quot;Nitishkumar-eng/Synchronous-FIFO&quot;,
+  &quot;commit&quot;: &quot;905ee81fbe881f7ed37d5579e5a05e8c7895df28&quot;,
+  &quot;path&quot;: &quot;sync_fifo.v&quot;,
+  &quot;design&quot;: &quot;sync_fifo&quot;,
+  &quot;stage&quot;: &quot;generic synthesis&quot;,
+  &quot;file&quot;: &quot;grid/w16d8.txt&quot;,
+  &quot;tools&quot;: {
+    &quot;Yosys&quot;: &quot;Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)&quot;
+  },
+  &quot;parameters&quot;: {
+    &quot;DATA_WIDTH&quot;: 16,
+    &quot;DEPTH&quot;: 8
+  },
+  &quot;sha256&quot;: &quot;742c151dea111b773ad965a89663639adb21ce0972a55a42080011d4840136ed&quot;,
+  &quot;rtl_sha256&quot;: &quot;8e5b34f56a06552e33ca0da2ca65dce0acd4cc83064759a42b34f99a78c21a5a&quot;,
+  &quot;script_sha256&quot;: &quot;14ada26d60409ce6c2c9bdd052efccf78f2221323f2a9ab440f4ce48631dffb6&quot;,
+  &quot;metrics&quot;: {
+    &quot;cells&quot;: 339.0
+  },
+  &quot;paths&quot;: []
+}</pre></details>
+<details><summary><b>sync_fifo</b> / sync_fifo 16 × 16
+        <span>cells 635</span></summary><a href="https://github.com/Nitishkumar-eng/Synchronous-FIFO/blob/905ee81fbe881f7ed37d5579e5a05e8c7895df28/sync_fifo.v">Nitishkumar-eng/Synchronous-FIFO @ 905ee81fb</a>
+        <pre>{
+  &quot;id&quot;: &quot;sync_fifo 16 × 16&quot;,
+  &quot;repo&quot;: &quot;Nitishkumar-eng/Synchronous-FIFO&quot;,
+  &quot;commit&quot;: &quot;905ee81fbe881f7ed37d5579e5a05e8c7895df28&quot;,
+  &quot;path&quot;: &quot;sync_fifo.v&quot;,
+  &quot;design&quot;: &quot;sync_fifo&quot;,
+  &quot;stage&quot;: &quot;generic synthesis&quot;,
+  &quot;file&quot;: &quot;grid/w16d16.txt&quot;,
+  &quot;tools&quot;: {
+    &quot;Yosys&quot;: &quot;Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)&quot;
+  },
+  &quot;parameters&quot;: {
+    &quot;DATA_WIDTH&quot;: 16,
+    &quot;DEPTH&quot;: 16
+  },
+  &quot;sha256&quot;: &quot;3a5ab3968347eb8c74194ae8fa8feee738bd1027e8daad6dd3cd2dfa0af9b128&quot;,
+  &quot;rtl_sha256&quot;: &quot;8e5b34f56a06552e33ca0da2ca65dce0acd4cc83064759a42b34f99a78c21a5a&quot;,
+  &quot;script_sha256&quot;: &quot;14ada26d60409ce6c2c9bdd052efccf78f2221323f2a9ab440f4ce48631dffb6&quot;,
+  &quot;metrics&quot;: {
+    &quot;cells&quot;: 635.0
+  },
+  &quot;paths&quot;: []
+}</pre></details>
+<details><summary><b>INT8</b> / Baseline
+        <span>Setup slack (ns) 6.7374 · Hold slack (ns) 0.0093 · Area (µm²) 11,410 · unannotated 2 · drc 0 · packets 256 · Power (mW) 0.8029834</span></summary><a href="https://github.com/Nitishkumar-eng/Energy-Efficient-INT8-Neural-Network-Accelerator/blob/e242c47086567d179271debc8c454e4b359d74f4/ppa/routed-baseline.txt">Nitishkumar-eng/Energy-Efficient-INT8-Neural-Network-Accelerator @ e242c4708</a>
+        <pre>{
+  &quot;technology&quot;: &quot;Nangate45&quot;,
+  &quot;stage&quot;: &quot;routed SPEF&quot;,
+  &quot;corner&quot;: &quot;typical&quot;,
+  &quot;constraints&quot;: &quot;physical/run.sh • 10 ns • same pinned flow&quot;,
+  &quot;workload&quot;: &quot;256 packets sparse activation 4/0/0/0&quot;,
+  &quot;activity&quot;: &quot;gate VCD tb/dut after reset&quot;,
+  &quot;tools&quot;: {
+    &quot;OpenROAD&quot;: &quot;26Q4-2853-g93e80ffb10&quot;
+  },
+  &quot;repo&quot;: &quot;Nitishkumar-eng/Energy-Efficient-INT8-Neural-Network-Accelerator&quot;,
+  &quot;commit&quot;: &quot;e242c47086567d179271debc8c454e4b359d74f4&quot;,
+  &quot;path&quot;: &quot;ppa/routed-baseline.txt&quot;,
+  &quot;file&quot;: &quot;base.rpt&quot;,
+  &quot;id&quot;: &quot;Baseline&quot;,
+  &quot;design&quot;: &quot;INT8&quot;,
+  &quot;format&quot;: &quot;eda&quot;,
+  &quot;sha256&quot;: &quot;a17c3d96668d14c95a01c938f553e302a9108c7d6e6dec6900cf0aaf0ca0f125&quot;,
+  &quot;context&quot;: &quot;INT8&quot;,
+  &quot;metrics&quot;: {
+    &quot;setup_ns&quot;: 6.7374,
+    &quot;hold_ns&quot;: 0.0093,
+    &quot;area_um2&quot;: 11410.0,
+    &quot;unannotated&quot;: 2.0,
+    &quot;drc&quot;: 0.0,
+    &quot;packets&quot;: 256.0,
+    &quot;power_mw&quot;: 0.8029834
+  },
+  &quot;paths&quot;: [
+    {
+      &quot;start&quot;: &quot;out_valid$_SDFFE_PN0P_&quot;,
+      &quot;end&quot;: &quot;out_valid$_SDFFE_PN0P_&quot;,
+      &quot;group&quot;: &quot;core&quot;,
+      &quot;kind&quot;: &quot;min&quot;,
+      &quot;slack&quot;: 0.0093,
+      &quot;violated&quot;: false,
+      &quot;largest_step&quot;: [
+        0.0862,
+        &quot;out_valid$_SDFFE_PN0P_/Q (DFF_X1)&quot;
+      ]
+    },
+    {
+      &quot;start&quot;: &quot;x_reg[23]$_SDFFE_PN0P_&quot;,
+      &quot;end&quot;: &quot;lane[1].output_byte[3]$_SDFFE_PN0P_&quot;,
+      &quot;group&quot;: &quot;core&quot;,
+      &quot;kind&quot;: &quot;max&quot;,
+      &quot;slack&quot;: 6.7374,
+      &quot;violated&quot;: false,
+      &quot;largest_step&quot;: [
+        0.188,
+        &quot;x_reg[23]$_SDFFE_PN0P_/Q (DFF_X1)&quot;
+      ]
+    }
+  ]
+}</pre></details>
+<details><summary><b>INT8</b> / Operand isolation
+        <span>Setup slack (ns) 6.7202 · Hold slack (ns) 0.008 · Area (µm²) 11,369 · unannotated 2 · drc 0 · packets 256 · Power (mW) 0.8311893</span></summary><a href="https://github.com/Nitishkumar-eng/Energy-Efficient-INT8-Neural-Network-Accelerator/blob/e242c47086567d179271debc8c454e4b359d74f4/ppa/routed-isolated.txt">Nitishkumar-eng/Energy-Efficient-INT8-Neural-Network-Accelerator @ e242c4708</a>
+        <pre>{
+  &quot;technology&quot;: &quot;Nangate45&quot;,
+  &quot;stage&quot;: &quot;routed SPEF&quot;,
+  &quot;corner&quot;: &quot;typical&quot;,
+  &quot;constraints&quot;: &quot;physical/run.sh • 10 ns • same pinned flow&quot;,
+  &quot;workload&quot;: &quot;256 packets sparse activation 4/0/0/0&quot;,
+  &quot;activity&quot;: &quot;gate VCD tb/dut after reset&quot;,
+  &quot;tools&quot;: {
+    &quot;OpenROAD&quot;: &quot;26Q4-2853-g93e80ffb10&quot;
+  },
+  &quot;repo&quot;: &quot;Nitishkumar-eng/Energy-Efficient-INT8-Neural-Network-Accelerator&quot;,
+  &quot;commit&quot;: &quot;e242c47086567d179271debc8c454e4b359d74f4&quot;,
+  &quot;path&quot;: &quot;ppa/routed-isolated.txt&quot;,
+  &quot;file&quot;: &quot;isolated.rpt&quot;,
+  &quot;id&quot;: &quot;Operand isolation&quot;,
+  &quot;design&quot;: &quot;INT8&quot;,
+  &quot;format&quot;: &quot;eda&quot;,
+  &quot;sha256&quot;: &quot;7440b98dc509dcf0cabb200fb4f17b65cf802dd1fbee309112d6855afa65a145&quot;,
+  &quot;context&quot;: &quot;INT8&quot;,
+  &quot;metrics&quot;: {
+    &quot;setup_ns&quot;: 6.7202,
+    &quot;hold_ns&quot;: 0.008,
+    &quot;area_um2&quot;: 11369.0,
+    &quot;unannotated&quot;: 2.0,
+    &quot;drc&quot;: 0.0,
+    &quot;packets&quot;: 256.0,
+    &quot;power_mw&quot;: 0.8311893
+  },
+  &quot;paths&quot;: [
+    {
+      &quot;start&quot;: &quot;lane[2].output_byte[7]$_SDFFE_PN0P_&quot;,
+      &quot;end&quot;: &quot;lane[2].output_byte[7]$_SDFFE_PN0P_&quot;,
+      &quot;group&quot;: &quot;core&quot;,
+      &quot;kind&quot;: &quot;min&quot;,
+      &quot;slack&quot;: 0.008,
+      &quot;violated&quot;: false,
+      &quot;largest_step&quot;: [
+        0.0859,
+        &quot;lane[2].output_byte[7]$_SDFFE_PN0P_/Q (DFF_X1)&quot;
+      ]
+    },
+    {
+      &quot;start&quot;: &quot;w_reg[8]$_SDFFE_PN0P_&quot;,
+      &quot;end&quot;: &quot;lane[1].output_byte[0]$_SDFFE_PN0P_&quot;,
+      &quot;group&quot;: &quot;core&quot;,
+      &quot;kind&quot;: &quot;max&quot;,
+      &quot;slack&quot;: 6.7202,
+      &quot;violated&quot;: false,
+      &quot;largest_step&quot;: [
+        0.1665,
+        &quot;_10908_/ZN (NOR4_X1)&quot;
+      ]
+    }
+  ]
+}</pre></details>
+<details><summary><b>Quad</b> / Fixed packets
+        <span>Cycles 41,904 · packets 18,432 · Stalled core-cycles 117,060</span></summary><a href="https://github.com/Nitishkumar-eng/Multi-Core-RISC-V-NoC-SoC/blob/d21b6e4ee51929eb25b0a2ed420f1e1d5dc8042d/reports/results.csv">Nitishkumar-eng/Multi-Core-RISC-V-NoC-SoC @ d21b6e4ee</a>
+        <pre>{
+  &quot;technology&quot;: &quot;RTL&quot;,
+  &quot;stage&quot;: &quot;simulation&quot;,
+  &quot;corner&quot;: &quot;digital&quot;,
+  &quot;constraints&quot;: &quot;cycle-accurate • 10 ns&quot;,
+  &quot;workload&quot;: &quot;exchange 64 rounds / afa058803d4dd979945d806e8675393fcc715001afd08bd754c74cdb81d64cf5&quot;,
+  &quot;tools&quot;: {
+    &quot;Verilator package&quot;: &quot;5.48.0&quot;
+  },
+  &quot;repo&quot;: &quot;Nitishkumar-eng/Multi-Core-RISC-V-NoC-SoC&quot;,
+  &quot;commit&quot;: &quot;d21b6e4ee51929eb25b0a2ed420f1e1d5dc8042d&quot;,
+  &quot;path&quot;: &quot;reports/results.csv&quot;,
+  &quot;file&quot;: &quot;fixed.csv&quot;,
+  &quot;id&quot;: &quot;Fixed packets&quot;,
+  &quot;design&quot;: &quot;Quad&quot;,
+  &quot;format&quot;: &quot;exchange&quot;,
+  &quot;sha256&quot;: &quot;6c9c04bbaa5d2df09af89e5f1e7974a0005251bd3d7077eb1fef4dd79be72b53&quot;,
+  &quot;context&quot;: &quot;Quad&quot;,
+  &quot;metrics&quot;: {
+    &quot;cycles&quot;: 41904,
+    &quot;packets&quot;: 18432,
+    &quot;stall_core_cycles&quot;: 117060
+  },
+  &quot;paths&quot;: []
+}</pre></details>
+<details><summary><b>Quad</b> / Compact packets
+        <span>Cycles 35,295 · packets 18,432 · Stalled core-cycles 90,440</span></summary><a href="https://github.com/Nitishkumar-eng/Multi-Core-RISC-V-NoC-SoC/blob/993f47b5d36d03ff006b8662420489accd93e634/reports/results.csv">Nitishkumar-eng/Multi-Core-RISC-V-NoC-SoC @ 993f47b5d</a>
+        <pre>{
+  &quot;technology&quot;: &quot;RTL&quot;,
+  &quot;stage&quot;: &quot;simulation&quot;,
+  &quot;corner&quot;: &quot;digital&quot;,
+  &quot;constraints&quot;: &quot;cycle-accurate • 10 ns&quot;,
+  &quot;workload&quot;: &quot;exchange 64 rounds / afa058803d4dd979945d806e8675393fcc715001afd08bd754c74cdb81d64cf5&quot;,
+  &quot;tools&quot;: {
+    &quot;Verilator package&quot;: &quot;5.48.0&quot;
+  },
+  &quot;repo&quot;: &quot;Nitishkumar-eng/Multi-Core-RISC-V-NoC-SoC&quot;,
+  &quot;commit&quot;: &quot;993f47b5d36d03ff006b8662420489accd93e634&quot;,
+  &quot;path&quot;: &quot;reports/results.csv&quot;,
+  &quot;file&quot;: &quot;quad.csv&quot;,
+  &quot;id&quot;: &quot;Compact packets&quot;,
+  &quot;design&quot;: &quot;Quad&quot;,
+  &quot;format&quot;: &quot;exchange&quot;,
+  &quot;sha256&quot;: &quot;5261d5aa94b7ec9e51d3e091ef5576f8e8beb5eaffc34bf050dae33674debd21&quot;,
+  &quot;context&quot;: &quot;Quad&quot;,
+  &quot;metrics&quot;: {
+    &quot;cycles&quot;: 35295,
+    &quot;packets&quot;: 18432,
+    &quot;stall_core_cycles&quot;: 90440
+  },
+  &quot;paths&quot;: []
+}</pre></details>
+<details><summary><b>NoC</b> / Router virtual_channels=1 depth=2
+        <span>Area (µm²) 9,946.804 · Setup slack (ns) 7.33124 · Period (ns) 2.66876</span></summary><a href="https://github.com/Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router/blob/b609741c1d202e2b4cfcf9f0ff40fa76a552aabf/reports/ppa.csv">Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router @ b609741c1</a>
+        <pre>{
+  &quot;technology&quot;: &quot;Nangate45&quot;,
+  &quot;stage&quot;: &quot;mapped&quot;,
+  &quot;corner&quot;: &quot;typical&quot;,
+  &quot;constraints&quot;: &quot;physical/constraints.sdc • 10 ns • 0.1 ns uncertainty&quot;,
+  &quot;workload&quot;: &quot;static timing only&quot;,
+  &quot;tools&quot;: {
+    &quot;Yosys&quot;: &quot;0.52&quot;,
+    &quot;OpenSTA&quot;: &quot;2.0.17&quot;
+  },
+  &quot;repo&quot;: &quot;Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router&quot;,
+  &quot;commit&quot;: &quot;b609741c1d202e2b4cfcf9f0ff40fa76a552aabf&quot;,
+  &quot;path&quot;: &quot;reports/ppa.csv&quot;,
+  &quot;file&quot;: &quot;noc.csv&quot;,
+  &quot;id&quot;: &quot;Router virtual_channels=1 depth=2&quot;,
+  &quot;design&quot;: &quot;NoC&quot;,
+  &quot;format&quot;: &quot;table&quot;,
+  &quot;sha256&quot;: &quot;3bdd65d15f6d2a4e163cf352af452f4e93251e3fe928722a637bd43a883502ee&quot;,
+  &quot;context&quot;: &quot;NoC&quot;,
+  &quot;parameters&quot;: {
+    &quot;virtual_channels&quot;: &quot;1&quot;,
+    &quot;depth&quot;: &quot;2&quot;
+  },
+  &quot;columns&quot;: {
+    &quot;area_um2&quot;: &quot;cell_area_um2&quot;,
+    &quot;setup_ns&quot;: &quot;setup_slack_ns&quot;,
+    &quot;period_ns&quot;: &quot;period_estimate_ns&quot;
+  },
+  &quot;metrics&quot;: {
+    &quot;area_um2&quot;: 9946.804,
+    &quot;setup_ns&quot;: 7.33124,
+    &quot;period_ns&quot;: 2.66876
+  },
+  &quot;paths&quot;: []
+}</pre></details>
+<details><summary><b>NoC</b> / Router virtual_channels=1 depth=4
+        <span>Area (µm²) 12,740.336 · Setup slack (ns) 7.28699 · Period (ns) 2.71301</span></summary><a href="https://github.com/Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router/blob/b609741c1d202e2b4cfcf9f0ff40fa76a552aabf/reports/ppa.csv">Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router @ b609741c1</a>
+        <pre>{
+  &quot;technology&quot;: &quot;Nangate45&quot;,
+  &quot;stage&quot;: &quot;mapped&quot;,
+  &quot;corner&quot;: &quot;typical&quot;,
+  &quot;constraints&quot;: &quot;physical/constraints.sdc • 10 ns • 0.1 ns uncertainty&quot;,
+  &quot;workload&quot;: &quot;static timing only&quot;,
+  &quot;tools&quot;: {
+    &quot;Yosys&quot;: &quot;0.52&quot;,
+    &quot;OpenSTA&quot;: &quot;2.0.17&quot;
+  },
+  &quot;repo&quot;: &quot;Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router&quot;,
+  &quot;commit&quot;: &quot;b609741c1d202e2b4cfcf9f0ff40fa76a552aabf&quot;,
+  &quot;path&quot;: &quot;reports/ppa.csv&quot;,
+  &quot;file&quot;: &quot;noc.csv&quot;,
+  &quot;id&quot;: &quot;Router virtual_channels=1 depth=4&quot;,
+  &quot;design&quot;: &quot;NoC&quot;,
+  &quot;format&quot;: &quot;table&quot;,
+  &quot;sha256&quot;: &quot;3bdd65d15f6d2a4e163cf352af452f4e93251e3fe928722a637bd43a883502ee&quot;,
+  &quot;context&quot;: &quot;NoC&quot;,
+  &quot;parameters&quot;: {
+    &quot;virtual_channels&quot;: &quot;1&quot;,
+    &quot;depth&quot;: &quot;4&quot;
+  },
+  &quot;columns&quot;: {
+    &quot;area_um2&quot;: &quot;cell_area_um2&quot;,
+    &quot;setup_ns&quot;: &quot;setup_slack_ns&quot;,
+    &quot;period_ns&quot;: &quot;period_estimate_ns&quot;
+  },
+  &quot;metrics&quot;: {
+    &quot;area_um2&quot;: 12740.336,
+    &quot;setup_ns&quot;: 7.28699,
+    &quot;period_ns&quot;: 2.71301
+  },
+  &quot;paths&quot;: []
+}</pre></details>
+<details><summary><b>NoC</b> / Router virtual_channels=1 depth=8
+        <span>Area (µm²) 18,462.262 · Setup slack (ns) 7.30276 · Period (ns) 2.69724</span></summary><a href="https://github.com/Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router/blob/b609741c1d202e2b4cfcf9f0ff40fa76a552aabf/reports/ppa.csv">Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router @ b609741c1</a>
+        <pre>{
+  &quot;technology&quot;: &quot;Nangate45&quot;,
+  &quot;stage&quot;: &quot;mapped&quot;,
+  &quot;corner&quot;: &quot;typical&quot;,
+  &quot;constraints&quot;: &quot;physical/constraints.sdc • 10 ns • 0.1 ns uncertainty&quot;,
+  &quot;workload&quot;: &quot;static timing only&quot;,
+  &quot;tools&quot;: {
+    &quot;Yosys&quot;: &quot;0.52&quot;,
+    &quot;OpenSTA&quot;: &quot;2.0.17&quot;
+  },
+  &quot;repo&quot;: &quot;Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router&quot;,
+  &quot;commit&quot;: &quot;b609741c1d202e2b4cfcf9f0ff40fa76a552aabf&quot;,
+  &quot;path&quot;: &quot;reports/ppa.csv&quot;,
+  &quot;file&quot;: &quot;noc.csv&quot;,
+  &quot;id&quot;: &quot;Router virtual_channels=1 depth=8&quot;,
+  &quot;design&quot;: &quot;NoC&quot;,
+  &quot;format&quot;: &quot;table&quot;,
+  &quot;sha256&quot;: &quot;3bdd65d15f6d2a4e163cf352af452f4e93251e3fe928722a637bd43a883502ee&quot;,
+  &quot;context&quot;: &quot;NoC&quot;,
+  &quot;parameters&quot;: {
+    &quot;virtual_channels&quot;: &quot;1&quot;,
+    &quot;depth&quot;: &quot;8&quot;
+  },
+  &quot;columns&quot;: {
+    &quot;area_um2&quot;: &quot;cell_area_um2&quot;,
+    &quot;setup_ns&quot;: &quot;setup_slack_ns&quot;,
+    &quot;period_ns&quot;: &quot;period_estimate_ns&quot;
+  },
+  &quot;metrics&quot;: {
+    &quot;area_um2&quot;: 18462.262,
+    &quot;setup_ns&quot;: 7.30276,
+    &quot;period_ns&quot;: 2.69724
+  },
+  &quot;paths&quot;: []
+}</pre></details>
+<details><summary><b>NoC</b> / Router virtual_channels=2 depth=2
+        <span>Area (µm²) 19,123.804 · Setup slack (ns) 6.86999 · Period (ns) 3.13001</span></summary><a href="https://github.com/Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router/blob/b609741c1d202e2b4cfcf9f0ff40fa76a552aabf/reports/ppa.csv">Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router @ b609741c1</a>
+        <pre>{
+  &quot;technology&quot;: &quot;Nangate45&quot;,
+  &quot;stage&quot;: &quot;mapped&quot;,
+  &quot;corner&quot;: &quot;typical&quot;,
+  &quot;constraints&quot;: &quot;physical/constraints.sdc • 10 ns • 0.1 ns uncertainty&quot;,
+  &quot;workload&quot;: &quot;static timing only&quot;,
+  &quot;tools&quot;: {
+    &quot;Yosys&quot;: &quot;0.52&quot;,
+    &quot;OpenSTA&quot;: &quot;2.0.17&quot;
+  },
+  &quot;repo&quot;: &quot;Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router&quot;,
+  &quot;commit&quot;: &quot;b609741c1d202e2b4cfcf9f0ff40fa76a552aabf&quot;,
+  &quot;path&quot;: &quot;reports/ppa.csv&quot;,
+  &quot;file&quot;: &quot;noc.csv&quot;,
+  &quot;id&quot;: &quot;Router virtual_channels=2 depth=2&quot;,
+  &quot;design&quot;: &quot;NoC&quot;,
+  &quot;format&quot;: &quot;table&quot;,
+  &quot;sha256&quot;: &quot;3bdd65d15f6d2a4e163cf352af452f4e93251e3fe928722a637bd43a883502ee&quot;,
+  &quot;context&quot;: &quot;NoC&quot;,
+  &quot;parameters&quot;: {
+    &quot;virtual_channels&quot;: &quot;2&quot;,
+    &quot;depth&quot;: &quot;2&quot;
+  },
+  &quot;columns&quot;: {
+    &quot;area_um2&quot;: &quot;cell_area_um2&quot;,
+    &quot;setup_ns&quot;: &quot;setup_slack_ns&quot;,
+    &quot;period_ns&quot;: &quot;period_estimate_ns&quot;
+  },
+  &quot;metrics&quot;: {
+    &quot;area_um2&quot;: 19123.804,
+    &quot;setup_ns&quot;: 6.86999,
+    &quot;period_ns&quot;: 3.13001
+  },
+  &quot;paths&quot;: []
+}</pre></details>
+<details><summary><b>NoC</b> / Router virtual_channels=2 depth=8
+        <span>Area (µm²) 36,496.264 · Setup slack (ns) 6.8245 · Period (ns) 3.1755</span></summary><a href="https://github.com/Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router/blob/b609741c1d202e2b4cfcf9f0ff40fa76a552aabf/reports/ppa.csv">Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router @ b609741c1</a>
+        <pre>{
+  &quot;technology&quot;: &quot;Nangate45&quot;,
+  &quot;stage&quot;: &quot;mapped&quot;,
+  &quot;corner&quot;: &quot;typical&quot;,
+  &quot;constraints&quot;: &quot;physical/constraints.sdc • 10 ns • 0.1 ns uncertainty&quot;,
+  &quot;workload&quot;: &quot;static timing only&quot;,
+  &quot;tools&quot;: {
+    &quot;Yosys&quot;: &quot;0.52&quot;,
+    &quot;OpenSTA&quot;: &quot;2.0.17&quot;
+  },
+  &quot;repo&quot;: &quot;Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router&quot;,
+  &quot;commit&quot;: &quot;b609741c1d202e2b4cfcf9f0ff40fa76a552aabf&quot;,
+  &quot;path&quot;: &quot;reports/ppa.csv&quot;,
+  &quot;file&quot;: &quot;noc.csv&quot;,
+  &quot;id&quot;: &quot;Router virtual_channels=2 depth=8&quot;,
+  &quot;design&quot;: &quot;NoC&quot;,
+  &quot;format&quot;: &quot;table&quot;,
+  &quot;sha256&quot;: &quot;3bdd65d15f6d2a4e163cf352af452f4e93251e3fe928722a637bd43a883502ee&quot;,
+  &quot;context&quot;: &quot;NoC&quot;,
+  &quot;parameters&quot;: {
+    &quot;virtual_channels&quot;: &quot;2&quot;,
+    &quot;depth&quot;: &quot;8&quot;
+  },
+  &quot;columns&quot;: {
+    &quot;area_um2&quot;: &quot;cell_area_um2&quot;,
+    &quot;setup_ns&quot;: &quot;setup_slack_ns&quot;,
+    &quot;period_ns&quot;: &quot;period_estimate_ns&quot;
+  },
+  &quot;metrics&quot;: {
+    &quot;area_um2&quot;: 36496.264,
+    &quot;setup_ns&quot;: 6.8245,
+    &quot;period_ns&quot;: 3.1755
+  },
+  &quot;paths&quot;: []
+}</pre></details>
+<details><summary><b>NoC</b> / Router virtual_channels=2 depth=4
+        <span>Area (µm²) 24,917.018 · Setup slack (ns) 6.82121 · Period (ns) 3.17879</span></summary><a href="https://github.com/Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router/blob/b609741c1d202e2b4cfcf9f0ff40fa76a552aabf/reports/ppa.csv">Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router @ b609741c1</a>
+        <pre>{
+  &quot;technology&quot;: &quot;Nangate45&quot;,
+  &quot;stage&quot;: &quot;mapped&quot;,
+  &quot;corner&quot;: &quot;typical&quot;,
+  &quot;constraints&quot;: &quot;physical/constraints.sdc • 10 ns • 0.1 ns uncertainty&quot;,
+  &quot;workload&quot;: &quot;static timing only&quot;,
+  &quot;tools&quot;: {
+    &quot;Yosys&quot;: &quot;0.52&quot;,
+    &quot;OpenSTA&quot;: &quot;2.0.17&quot;
+  },
+  &quot;repo&quot;: &quot;Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router&quot;,
+  &quot;commit&quot;: &quot;b609741c1d202e2b4cfcf9f0ff40fa76a552aabf&quot;,
+  &quot;path&quot;: &quot;reports/ppa.csv&quot;,
+  &quot;file&quot;: &quot;noc.csv&quot;,
+  &quot;id&quot;: &quot;Router virtual_channels=2 depth=4&quot;,
+  &quot;design&quot;: &quot;NoC&quot;,
+  &quot;format&quot;: &quot;table&quot;,
+  &quot;sha256&quot;: &quot;3bdd65d15f6d2a4e163cf352af452f4e93251e3fe928722a637bd43a883502ee&quot;,
+  &quot;context&quot;: &quot;NoC&quot;,
+  &quot;parameters&quot;: {
+    &quot;virtual_channels&quot;: &quot;2&quot;,
+    &quot;depth&quot;: &quot;4&quot;
+  },
+  &quot;columns&quot;: {
+    &quot;area_um2&quot;: &quot;cell_area_um2&quot;,
+    &quot;setup_ns&quot;: &quot;setup_slack_ns&quot;,
+    &quot;period_ns&quot;: &quot;period_estimate_ns&quot;
+  },
+  &quot;metrics&quot;: {
+    &quot;area_um2&quot;: 24917.018,
+    &quot;setup_ns&quot;: 6.82121,
+    &quot;period_ns&quot;: 3.17879
+  },
+  &quot;paths&quot;: []
+}</pre></details>
+<details><summary><b>Router path</b> / 2 VC × 4 slots
+        <span>Setup slack (ns) 6.82121</span></summary><a href="https://github.com/Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router/blob/b609741c1d202e2b4cfcf9f0ff40fa76a552aabf/reports/v2d4.rpt">Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router @ b609741c1</a>
+        <pre>{
+  &quot;repo&quot;: &quot;Nitishkumar-eng/Network-on-Chip-Virtual-Channel-Router&quot;,
+  &quot;commit&quot;: &quot;b609741c1d202e2b4cfcf9f0ff40fa76a552aabf&quot;,
+  &quot;path&quot;: &quot;reports/v2d4.rpt&quot;,
+  &quot;file&quot;: &quot;router.rpt&quot;,
+  &quot;id&quot;: &quot;2 VC × 4 slots&quot;,
+  &quot;design&quot;: &quot;Router path&quot;,
+  &quot;format&quot;: &quot;eda&quot;,
+  &quot;sha256&quot;: &quot;4827f9a7970814d7dce9a7a6b2389767b69c79e6046169f07256d3f7046ff2b4&quot;,
+  &quot;stage&quot;: &quot;mapped&quot;,
+  &quot;metrics&quot;: {
+    &quot;setup_ns&quot;: 6.82121
+  },
+  &quot;paths&quot;: [
+    {
+      &quot;start&quot;: &quot;y[1] (input port clocked by core)&quot;,
+      &quot;end&quot;: &quot;give[3] (output port clocked by core)&quot;,
+      &quot;group&quot;: &quot;core&quot;,
+      &quot;kind&quot;: &quot;max&quot;,
+      &quot;slack&quot;: 6.82121,
+      &quot;violated&quot;: false,
+      &quot;largest_step&quot;: [
+        0.5,
+        &quot;input external delay&quot;
+      ]
+    }
+  ],
+  &quot;tools&quot;: {
+    &quot;OpenSTA&quot;: &quot;2.0.17&quot;
+  }
+}</pre></details>
+<details><summary><b>L1</b> / Cache placement
+        <span>Setup slack (ns) 7.20036 · Area (µm²) 93,352</span></summary><a href="https://github.com/Nitishkumar-eng/RISC-V-L1-Cache-Controller-AXI4/blob/ef5fbb501496bacfa5502f25ebec2e672eec1708/reports/placement.rpt">Nitishkumar-eng/RISC-V-L1-Cache-Controller-AXI4 @ ef5fbb501</a>
+        <pre>{
+  &quot;repo&quot;: &quot;Nitishkumar-eng/RISC-V-L1-Cache-Controller-AXI4&quot;,
+  &quot;commit&quot;: &quot;ef5fbb501496bacfa5502f25ebec2e672eec1708&quot;,
+  &quot;path&quot;: &quot;reports/placement.rpt&quot;,
+  &quot;file&quot;: &quot;cache.rpt&quot;,
+  &quot;id&quot;: &quot;Cache placement&quot;,
+  &quot;design&quot;: &quot;L1&quot;,
+  &quot;format&quot;: &quot;eda&quot;,
+  &quot;sha256&quot;: &quot;333748d88ea7f7d8fbce8f16f368903aa29ff305df28130d795b746d242e3956&quot;,
+  &quot;stage&quot;: &quot;placed&quot;,
+  &quot;metrics&quot;: {
+    &quot;setup_ns&quot;: 7.20036,
+    &quot;area_um2&quot;: 93352.0
+  },
+  &quot;paths&quot;: [
+    {
+      &quot;start&quot;: &quot;_77088_ (rising edge-triggered flip-flop clocked by core)&quot;,
+      &quot;end&quot;: &quot;_76878_ (rising edge-triggered flip-flop clocked by core)&quot;,
+      &quot;group&quot;: &quot;core&quot;,
+      &quot;kind&quot;: &quot;max&quot;,
+      &quot;slack&quot;: 7.20036,
+      &quot;violated&quot;: false,
+      &quot;largest_step&quot;: [
+        0.18029,
+        &quot;_53506_/Z (BUF_X1)&quot;
+      ]
+    }
+  ],
+  &quot;tools&quot;: {}
+}</pre></details>
+<details><summary><b>L1</b> / Clean test
+        <span>errors 0 · fatals 0 · requests 1,335 · hits 542 · evictions 423</span></summary><a href="https://github.com/Nitishkumar-eng/RISC-V-L1-Cache-Controller-AXI4/blob/ef5fbb501496bacfa5502f25ebec2e672eec1708/reports/uvm.txt">Nitishkumar-eng/RISC-V-L1-Cache-Controller-AXI4 @ ef5fbb501</a>
+        <pre>{
+  &quot;repo&quot;: &quot;Nitishkumar-eng/RISC-V-L1-Cache-Controller-AXI4&quot;,
+  &quot;commit&quot;: &quot;ef5fbb501496bacfa5502f25ebec2e672eec1708&quot;,
+  &quot;path&quot;: &quot;reports/uvm.txt&quot;,
+  &quot;file&quot;: &quot;uvm.txt&quot;,
+  &quot;id&quot;: &quot;Clean test&quot;,
+  &quot;design&quot;: &quot;L1&quot;,
+  &quot;format&quot;: &quot;eda&quot;,
+  &quot;sha256&quot;: &quot;623b1d53d2ad5d1d42d1e47511d4e3ec8e16761aba86b09127348fcc4d18c424&quot;,
+  &quot;stage&quot;: &quot;UVM&quot;,
+  &quot;metrics&quot;: {
+    &quot;errors&quot;: 0,
+    &quot;fatals&quot;: 0,
+    &quot;requests&quot;: 1335,
+    &quot;hits&quot;: 542,
+    &quot;evictions&quot;: 423
+  },
+  &quot;paths&quot;: [],
+  &quot;tools&quot;: {}
+}</pre></details>
+<details><summary><b>Pravaha</b> / Ping-pong DMA
+        <span>seeds 4 · original cycles 1,205 · Cycles 839</span></summary><a href="https://github.com/Nitishkumar-eng/AXI4-Based-Multi-Channel-DMA-Controller/blob/19ef0895f4d57add75a7095933388342bd84b6b3/docs/results.md">Nitishkumar-eng/AXI4-Based-Multi-Channel-DMA-Controller @ 19ef0895f</a>
+        <pre>{
+  &quot;repo&quot;: &quot;Nitishkumar-eng/AXI4-Based-Multi-Channel-DMA-Controller&quot;,
+  &quot;commit&quot;: &quot;19ef0895f4d57add75a7095933388342bd84b6b3&quot;,
+  &quot;path&quot;: &quot;docs/results.md&quot;,
+  &quot;file&quot;: &quot;dma.md&quot;,
+  &quot;id&quot;: &quot;Ping-pong DMA&quot;,
+  &quot;design&quot;: &quot;Pravaha&quot;,
+  &quot;format&quot;: &quot;dma&quot;,
+  &quot;sha256&quot;: &quot;45f8d73c19513f773e451fa228cbb474c2956f03d035203d464490e710952fc1&quot;,
+  &quot;metrics&quot;: {
+    &quot;seeds&quot;: 4,
+    &quot;original_cycles&quot;: 1205,
+    &quot;cycles&quot;: 839
+  },
+  &quot;paths&quot;: [],
+  &quot;tools&quot;: {}
+}</pre></details>
+<details><summary><b>DFT</b> / Stuck-at coverage
+        <span>detected 245 · faults 248 · compact 10 · untestable 3 · coverage pct 98.7903226</span></summary><a href="https://github.com/Nitishkumar-eng/DFT-Scan-ATPG-Fault-Simulator/blob/bb932826f0dd032bfbc7e1265670e55f083b133a/reports/coverage.json">Nitishkumar-eng/DFT-Scan-ATPG-Fault-Simulator @ bb932826f</a>
+        <pre>{
+  &quot;repo&quot;: &quot;Nitishkumar-eng/DFT-Scan-ATPG-Fault-Simulator&quot;,
+  &quot;commit&quot;: &quot;bb932826f0dd032bfbc7e1265670e55f083b133a&quot;,
+  &quot;path&quot;: &quot;reports/coverage.json&quot;,
+  &quot;file&quot;: &quot;dft.json&quot;,
+  &quot;id&quot;: &quot;Stuck-at coverage&quot;,
+  &quot;design&quot;: &quot;DFT&quot;,
+  &quot;format&quot;: &quot;coverage&quot;,
+  &quot;sha256&quot;: &quot;1041ad62545a4135a7e9a0c7689b34abf42fa2d7b8fcd290fc20a82c1ea6d290&quot;,
+  &quot;metrics&quot;: {
+    &quot;detected&quot;: 245,
+    &quot;faults&quot;: 248,
+    &quot;compact&quot;: 10,
+    &quot;untestable&quot;: 3,
+    &quot;coverage_pct&quot;: 98.79032258064517
+  },
+  &quot;paths&quot;: [],
+  &quot;tools&quot;: {}
+}</pre></details>
+<details><summary><b>RV32I</b> / Tournament
+        <span>logic cells 3,280 · cells 7,163</span></summary><a href="https://github.com/Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction/blob/342b9d670990d3897bff5a8f454b01d6e1f88c14/docs/xc7.txt">Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction @ 342b9d670</a>
+        <pre>{
+  &quot;repo&quot;: &quot;Nitishkumar-eng/RISC-V-Dynamic-Branch-Prediction&quot;,
+  &quot;commit&quot;: &quot;342b9d670990d3897bff5a8f454b01d6e1f88c14&quot;,
+  &quot;path&quot;: &quot;docs/xc7.txt&quot;,
+  &quot;file&quot;: &quot;cpu.txt&quot;,
+  &quot;id&quot;: &quot;Tournament&quot;,
+  &quot;design&quot;: &quot;RV32I&quot;,
+  &quot;format&quot;: &quot;eda&quot;,
+  &quot;sha256&quot;: &quot;4c6df3019253ebc53dc52aa6dc0e6f84c63128c2d1f9b0b93673ae84f3d3dfba&quot;,
+  &quot;technology&quot;: &quot;XC7&quot;,
+  &quot;metrics&quot;: {
+    &quot;logic_cells&quot;: 3280.0,
+    &quot;cells&quot;: 7163.0
+  },
+  &quot;paths&quot;: [],
+  &quot;tools&quot;: {
+    &quot;Yosys&quot;: &quot;0.52&quot;
+  }
+}</pre></details>
+<details><summary><b>APB4</b> / Bridge and peripherals
+        <span>logic cells 344</span></summary><a href="https://github.com/Nitishkumar-eng/AXI4-Lite-to-APB4-SoC-Subsystem/blob/a31537f9e338f065ca4f96496ae81b82c3be4e27/docs/xc7.txt">Nitishkumar-eng/AXI4-Lite-to-APB4-SoC-Subsystem @ a31537f9e</a>
+        <pre>{
+  &quot;repo&quot;: &quot;Nitishkumar-eng/AXI4-Lite-to-APB4-SoC-Subsystem&quot;,
+  &quot;commit&quot;: &quot;a31537f9e338f065ca4f96496ae81b82c3be4e27&quot;,
+  &quot;path&quot;: &quot;docs/xc7.txt&quot;,
+  &quot;file&quot;: &quot;apb.txt&quot;,
+  &quot;id&quot;: &quot;Bridge and peripherals&quot;,
+  &quot;design&quot;: &quot;APB4&quot;,
+  &quot;format&quot;: &quot;eda&quot;,
+  &quot;sha256&quot;: &quot;3d1e4457bb16c0f8b1c9c61bec3cffad1346d453a55c7b0ae675c12b454e49c2&quot;,
+  &quot;technology&quot;: &quot;XC7&quot;,
+  &quot;metrics&quot;: {
+    &quot;logic_cells&quot;: 344.0
+  },
+  &quot;paths&quot;: [],
+  &quot;tools&quot;: {
+    &quot;Yosys&quot;: &quot;0.71&quot;
+  }
+}</pre></details>
+<details><summary><b>Async FIFO</b> / PDR proofs
+        <span>proofs 2</span></summary><a href="https://github.com/Nitishkumar-eng/Asynchronous-FIFO/blob/712e6be99148b9daf47fbed5eec8f73aa77b5b2d/formal/results.txt">Nitishkumar-eng/Asynchronous-FIFO @ 712e6be99</a>
+        <pre>{
+  &quot;repo&quot;: &quot;Nitishkumar-eng/Asynchronous-FIFO&quot;,
+  &quot;commit&quot;: &quot;712e6be99148b9daf47fbed5eec8f73aa77b5b2d&quot;,
+  &quot;path&quot;: &quot;formal/results.txt&quot;,
+  &quot;file&quot;: &quot;async.txt&quot;,
+  &quot;id&quot;: &quot;PDR proofs&quot;,
+  &quot;design&quot;: &quot;Async FIFO&quot;,
+  &quot;format&quot;: &quot;eda&quot;,
+  &quot;sha256&quot;: &quot;cb014dafa04fc86e5a3bde153018e935ac490aa1e7267ee0ec15305144e76010&quot;,
+  &quot;metrics&quot;: {
+    &quot;proofs&quot;: 2
+  },
+  &quot;paths&quot;: [],
+  &quot;tools&quot;: {}
+}</pre></details>
+<details><summary><b>Quad</b> / Verilator log extract
+        <span>finishes 2 · sim errors 0</span></summary><a href="https://github.com/Nitishkumar-eng/Multi-Core-RISC-V-NoC-SoC/actions/runs/49354598540">Nitishkumar-eng/Multi-Core-RISC-V-NoC-SoC @ 2804c5685</a>
+        <pre>{
+  &quot;repo&quot;: &quot;Nitishkumar-eng/Multi-Core-RISC-V-NoC-SoC&quot;,
+  &quot;commit&quot;: &quot;2804c5685b87f131e707d9dc01703eab5b0c09a3&quot;,
+  &quot;path&quot;: &quot;tb/endpoint_tb.sv&quot;,
+  &quot;workflow&quot;: 49354598540,
+  &quot;file&quot;: &quot;sim.txt&quot;,
+  &quot;id&quot;: &quot;Verilator log extract&quot;,
+  &quot;design&quot;: &quot;Quad&quot;,
+  &quot;format&quot;: &quot;eda&quot;,
+  &quot;sha256&quot;: &quot;ccedbf78848f5877e8f94655fec90473abd57f56be74b26d83ac0aedb0bf4060&quot;,
+  &quot;stage&quot;: &quot;simulation&quot;,
+  &quot;metrics&quot;: {
+    &quot;finishes&quot;: 2,
+    &quot;sim_errors&quot;: 0
+  },
+  &quot;paths&quot;: [],
+  &quot;tools&quot;: {
+    &quot;Verilator&quot;: &quot;5.49&quot;
+  }
+}</pre></details>
+<details><summary><b>AXI VIP</b> / Seed 17 trace
+        <span>samples 51</span></summary><a href="https://github.com/Nitishkumar-eng/AXI4-UVM-Verification-IP/blob/f15390ca22825bf9f6d37fcc2d07737bf682443c/docs/waveforms/seed17.txt">Nitishkumar-eng/AXI4-UVM-Verification-IP @ f15390ca2</a>
+        <pre>{
+  &quot;repo&quot;: &quot;Nitishkumar-eng/AXI4-UVM-Verification-IP&quot;,
+  &quot;commit&quot;: &quot;f15390ca22825bf9f6d37fcc2d07737bf682443c&quot;,
+  &quot;path&quot;: &quot;docs/waveforms/seed17.txt&quot;,
+  &quot;file&quot;: &quot;vip.txt&quot;,
+  &quot;id&quot;: &quot;Seed 17 trace&quot;,
+  &quot;design&quot;: &quot;AXI VIP&quot;,
+  &quot;format&quot;: &quot;trace&quot;,
+  &quot;sha256&quot;: &quot;150228cccd131175dbcd32b83e41cdd913a6005abec4e4c74be7f4d9a0631211&quot;,
+  &quot;metrics&quot;: {
+    &quot;samples&quot;: 51
+  },
+  &quot;paths&quot;: [],
+  &quot;tools&quot;: {}
+}</pre></details>
+</section><p class="muted">Times in ns · Power in mW · Area in µm² · Generic and FPGA cell counts are distinct.</p></main>
+<script>document.querySelector('#q').oninput=function(){for(const d of document.querySelectorAll('details'))d.hidden=!d.textContent.toLowerCase().includes(this.value.trim().toLowerCase())}</script></html>

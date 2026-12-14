@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "siliconlens-eda"
+version = "0.1.0"
+description = "Compare EDA experiments with context checks and reproducible dashboards"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+readme = "README.md"
+dependencies = []
+
+[project.scripts]
+siliconlens = "siliconlens.__main__:main"
+
+[tool.setuptools]
+packages = ["siliconlens"]
+
+[tool.setuptools.package-data]
+siliconlens = ["*.tcl"]
