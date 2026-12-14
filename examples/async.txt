@@ -1,0 +1,12 @@
+ABC command line: "read_aiger build/fifo-1.aig; pdr".
+
+Invariant F[37] : 915 clauses with 52 flops (out of 52) (cex = 0, ave = 13.26)
+Verification of invariant with 915 clauses was successful.  Time =     0.04 sec
+Property proved.  Time =     4.90 sec
+ABC command line: "read_aiger build/fifo-2.aig; pdr".
+
+Invariant F[36] : 4581 clauses with 75 flops (out of 75) (cex = 0, ave = 17.09)
+Verification of invariant with 4581 clauses was successful.  Time =     0.36 sec
+Property proved.  Time =    57.41 sec
+SAT solving finished - model found:
+SAT proof finished - no model found: SUCCESS!

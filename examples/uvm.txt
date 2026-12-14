@@ -1,0 +1,10 @@
+Extracts from the Verilator UVM job in GitHub Actions run 49240068508
+
+Normal test
+UVM_INFO cache/tb/uvm.sv(81) @ 201650000: uvm_test_top [TOTALS] requests=1335 hits=542 evictions=423
+UVM_ERROR :    0
+UVM_FATAL :    0
+
+Negative test (+corrupt, one expected mismatch)
+UVM_INFO cache/tb/uvm.sv(81) @ 201650000: uvm_test_top [TOTALS] requests=1335 hits=542 evictions=423
+UVM_ERROR cache/tb/uvm.sv(30) @ 380000: uvm_test_top.sb [CACHE_MISMATCH] access 3 addr=80000000

@@ -1,0 +1,119 @@
+Found and reported 0 problems.
+
+6. Printing statistics.
+
+=== core ===
+
+   Number of wires:               2270
+   Number of wire bits:           9039
+   Number of public wires:          88
+   Number of public wire bits:    1856
+   Number of ports:                 24
+   Number of port bits:            313
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               4931
+     BUFG                            1
+     CARRY4                        103
+     FDRE                         1335
+     INV                             4
+     LUT1                          165
+     LUT2                          367
+     LUT3                          509
+     LUT4                          308
+     LUT5                          220
+     LUT6                         1169
+     MUXF7                         541
+     MUXF8                         207
+     predictor                       1
+     tournament                      1
+
+   Estimated number of LCs:       2206
+
+=== predictor ===
+
+   Number of wires:                237
+   Number of wire bits:            789
+   Number of public wires:          72
+   Number of public wire bits:     203
+   Number of ports:                  7
+   Number of port bits:             69
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                366
+     FDRE                           64
+     FDSE                           64
+     LUT2                           64
+     LUT3                           16
+     LUT4                           13
+     LUT5                           20
+     LUT6                          119
+     MUXF7                           4
+     MUXF8                           2
+
+   Estimated number of LCs:        186
+
+=== tournament ===
+
+   Number of wires:               1263
+   Number of wire bits:           2211
+   Number of public wires:         333
+   Number of public wire bits:     747
+   Number of ports:                 10
+   Number of port bits:             90
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1868
+     FDRE                          328
+     FDSE                          320
+     LUT1                            1
+     LUT2                           41
+     LUT3                          341
+     LUT4                           58
+     LUT5                           21
+     LUT6                          486
+     MUXF7                         201
+     MUXF8                          71
+
+   Estimated number of LCs:        906
+
+=== design hierarchy ===
+
+   core                              1
+     predictor                       1
+     tournament                      1
+
+   Number of wires:               3770
+   Number of wire bits:          12039
+   Number of public wires:         493
+   Number of public wire bits:    2806
+   Number of ports:                 41
+   Number of port bits:            472
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               7163
+     BUFG                            1
+     CARRY4                        103
+     FDRE                         1727
+     FDSE                          384
+     INV                             4
+     LUT1                          166
+     LUT2                          472
+     LUT3                          866
+     LUT4                          379
+     LUT5                          261
+     LUT6                         1774
+     MUXF7                         746
+     MUXF8                         280
+
+   Estimated number of LCs:       3280
+
+7. Executing JSON backend.
+
+End of script. Logfile hash: 345db4e3e5, CPU: user 12.70s system 1.30s, MEM: 261.00 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 21% 1x abc (3 sec), 18% 21x read_verilog (3 sec), ...

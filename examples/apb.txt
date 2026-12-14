@@ -1,0 +1,95 @@
+4. Executing CHECK pass (checking for obvious problems).
+Checking module bridge...
+Checking module soc_top...
+Found and reported 0 problems.
+
+5. Printing statistics.
+
+=== bridge ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      155 wires
+      512 wire bits
+       33 public wires
+      265 public wire bits
+       32 ports
+      263 port bits
+      276 cells
+      151   FDCE
+        1   INV
+       44   LUT2
+       40   LUT3
+        3   LUT4
+       35   LUT5
+        2   LUT6
+
+   Estimated number of LCs:         81
+
+=== soc_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      479 wires
+     1300 wire bits
+       35 public wires
+      401 public wire bits
+       25 ports
+      251 port bits
+      521 cells
+        1   BUFG
+       10   CARRY4
+      134   FDCE
+       32   FDRE
+       33   INV
+       15   LUT2
+        8   LUT3
+       21   LUT4
+      101   LUT5
+      134   LUT6
+       32   RAM64X1S
+        1 submodules
+        1   bridge
+
+   Estimated number of LCs:        344
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      797 soc_top
+      276 bridge
+
+        +----------Count including submodules.
+        | 
+      634 wires
+     1812 wire bits
+       68 public wires
+      666 public wire bits
+       57 ports
+      514 port bits
+        - memories
+        - memory bits
+        - processes
+      797 cells
+        1   BUFG
+       10   CARRY4
+      285   FDCE
+       32   FDRE
+       34   INV
+       59   LUT2
+       48   LUT3
+       24   LUT4
+      136   LUT5
+      136   LUT6
+       32   RAM64X1S
+        1 submodules
+        1   bridge
+
+   Estimated number of LCs:        344
+
+6. Executing JSON backend.
+
+End of script. Logfile hash: 6300c01eba, time: 11.84s, user: 11.85s, system: 0.00s
+Yosys 0.71 (git sha1 b4c586fd3, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 59% 28x read_verilog (7 sec), 5% 12x techmap (0 sec), ...

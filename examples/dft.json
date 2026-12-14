@@ -1,0 +1,18 @@
+{
+  "gates": {
+    "NOT": 6,
+    "OR": 31,
+    "XOR": 15,
+    "AND": 41,
+    "MUX": 16
+  },
+  "vectors": 32768,
+  "sites": 124,
+  "faults": 248,
+  "detected": 245,
+  "untestable": 3,
+  "sa0": 124,
+  "sa1": 121,
+  "unique": 44,
+  "compact": 10
+}

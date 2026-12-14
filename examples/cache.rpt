@@ -1,0 +1,100 @@
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |     54201
+    final |     +0.5% |       1 |     273 |           274 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0034] Found 1 slew violations.
+[INFO RSZ-0036] Found 273 capacitance violations.
+[INFO RSZ-0039] Resized 1 instances.
+[INFO RSZ-0038] Inserted 273 buffers in 274 nets.
+[INFO RSZ-0504] Runtime: 2.62s
+[INFO DPL-0006] Core area: 264555.62 um^2
+[INFO DPL-0007] Movable instances area: 93352.43 um^2
+[INFO DPL-0008] Fixed instances area within core: 0.00 um^2
+[INFO DPL-0009] Utilization: 35.3%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (1 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 43896 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |      27488 |      6134 |     21132
+        1 |        139 |        55 |        84
+        2 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 2.
+[INFO DPL-0500] Runtime: 0.64s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves               46944
+total displacement      63090.5 u
+average displacement        1.4 u
+max displacement            5.9 u
+original HPWL         1554191.0 u
+legalized HPWL        1592900.6 u
+delta HPWL                    2 %
+
+Design area 93352 um^2 35% utilization.
+Startpoint: _77088_ (rising edge-triggered flip-flop clocked by core)
+Endpoint: _76878_ (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock core (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   0.00000    0.00000 ^ _77088_/CK (DFF_X1)
+   0.08376    0.08376 ^ _77088_/Q (DFF_X1)
+   0.03398    0.11774 ^ _43671_/Z (BUF_X1)
+   0.09014    0.20788 ^ _43715_/Z (BUF_X1)
+   0.12187    0.32975 ^ _43735_/Z (BUF_X1)
+   0.11391    0.44367 ^ _43736_/Z (BUF_X1)
+   0.10932    0.55299 ^ _43737_/Z (BUF_X1)
+   0.13804    0.69103 ^ _44400_/Z (BUF_X1)
+   0.11794    0.80897 ^ _44401_/Z (BUF_X1)
+   0.03049    0.83945 v _45810_/ZN (AOI21_X1)
+   0.04210    0.88155 ^ _45812_/ZN (AOI21_X1)
+   0.02016    0.90171 v _45813_/ZN (OAI21_X1)
+   0.13151    1.03322 ^ _45838_/ZN (OAI33_X1)
+   0.06076    1.09399 ^ _45839_/ZN (XNOR2_X1)
+   0.03561    1.12960 v _45979_/ZN (NAND4_X1)
+   0.08476    1.21436 v _47196_/ZN (OR4_X1)
+   0.05571    1.27007 v _47197_/Z (BUF_X1)
+   0.09202    1.36209 ^ _47199_/ZN (OAI21_X1)
+   0.15074    1.51283 ^ _47200_/Z (BUF_X1)
+   0.13137    1.64420 ^ _47395_/Z (BUF_X1)
+   0.13920    1.78339 ^ _48182_/Z (BUF_X1)
+   0.16346    1.94685 ^ _49128_/Z (BUF_X1)
+   0.15447    2.10132 ^ _49346_/Z (BUF_X1)
+   0.18029    2.28161 ^ _53506_/Z (BUF_X1)
+   0.06605    2.34766 v _55919_/ZN (AOI21_X1)
+   0.07826    2.42592 ^ _55920_/ZN (OAI21_X1)
+   0.03136    2.45728 v _55921_/ZN (AOI21_X1)
+   0.09483    2.55211 ^ _55942_/ZN (AOI211_X1)
+   0.05334    2.60545 v _55944_/ZN (OAI221_X1)
+   0.04438    2.64983 ^ _56100_/ZN (AOI21_X1)
+   0.00955    2.65938 v _56102_/ZN (NOR2_X1)
+   0.00001    2.65939 v _76878_/D (DFF_X1)
+              2.65939   data arrival time
+
+  10.00000   10.00000   clock core (rise edge)
+   0.00000   10.00000   clock network delay (ideal)
+  -0.10000    9.90000   clock uncertainty
+   0.00000    9.90000   clock reconvergence pessimism
+              9.90000 ^ _76878_/CK (DFF_X1)
+  -0.04026    9.85974   library setup time
+              9.85974   data required time
+---------------------------------------------------------------
+              9.85974   data required time
+             -2.65939   data arrival time
+---------------------------------------------------------------
+              7.20036   slack (MET)
+
+
+worst slack max 7.20

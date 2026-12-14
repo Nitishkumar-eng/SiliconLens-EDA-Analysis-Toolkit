@@ -1,0 +1,132 @@
+[INFO DRT-0199]   Number of violations = 0.
+Design area 11410 um^2 30% utilization.
+Design area 11410 um^2 30% utilization.
+Design area 11410 um^2 30% utilization.
+660b64390a93de46fdd92bee109e094935b55117652672742d49bb5d4f1cd123  build/results/nangate45/int8_accel/base/6_final.gds
+PASS gate-level packets=256
+physical/traffic.sv:31: $finish called at 10340000 (1ps)
+OpenROAD 26Q4-2853-g93e80ffb10 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+Startpoint: x_reg[23]$_SDFFE_PN0P_
+            (rising edge-triggered flip-flop clocked by core)
+Endpoint: lane[1].output_byte[3]$_SDFFE_PN0P_
+          (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock core (rise edge)
+   0.1502    0.1502   clock network delay (propagated)
+   0.0000    0.1502 ^ x_reg[23]$_SDFFE_PN0P_/CK (DFF_X1)
+   0.1880    0.3382 ^ x_reg[23]$_SDFFE_PN0P_/Q (DFF_X1)
+   0.0638    0.4020 ^ _12155_/ZN (AND2_X1)
+   0.1409    0.5429 ^ _15555_/S (HA_X1)
+   0.1368    0.6797 v _15234_/S (FA_X1)
+   0.1087    0.7884 v _15229_/S (FA_X1)
+   0.1263    0.9147 ^ _15200_/S (FA_X1)
+   0.0890    1.0037 ^ _15476_/S (HA_X1)
+   0.0203    1.0240 v _08472_/ZN (NAND2_X1)
+   0.0520    1.0760 ^ _08476_/ZN (AOI21_X1)
+   0.0313    1.1072 v _08477_/ZN (AOI21_X1)
+   0.1198    1.2270 v _08488_/ZN (OR4_X1)
+   0.0625    1.2895 ^ _14901_/ZN (NAND2_X1)
+   0.1373    1.4269 ^ place405/Z (BUF_X1)
+   0.1329    1.5598 ^ _15371_/S (HA_X1)
+   0.0397    1.5995 v _08382_/ZN (NAND2_X1)
+   0.0368    1.6363 ^ _08383_/ZN (NOR2_X1)
+   0.0211    1.6574 v _08398_/ZN (OAI21_X1)
+   0.0568    1.7142 ^ _08437_/ZN (AOI21_X1)
+   0.0465    1.7607 v _08441_/ZN (OAI21_X1)
+   0.1053    1.8660 ^ _08492_/ZN (AOI22_X1)
+   0.0481    1.9141 ^ max_cap509/Z (BUF_X2)
+   0.1018    2.0159 ^ _08493_/ZN (OR2_X1)
+   0.1102    2.1262 ^ place396/Z (BUF_X1)
+   0.0200    2.1461 v _12463_/ZN (NOR2_X1)
+   0.0630    2.2091 v _12464_/Z (XOR2_X1)
+   0.0259    2.2351 ^ _12465_/ZN (INV_X1)
+   0.1147    2.3498 ^ _15589_/S (HA_X1)
+   0.0394    2.3892 v _10823_/ZN (OAI211_X2)
+   0.0732    2.4624 ^ _10922_/ZN (NOR3_X1)
+   0.0661    2.5285 v _10937_/ZN (NAND3_X1)
+   0.1011    2.6296 ^ _11170_/ZN (AOI221_X1)
+   0.0408    2.6704 ^ _11173_/ZN (OR3_X1)
+   0.0215    2.6919 v _13722_/ZN (NAND3_X1)
+   0.0755    2.7675 ^ _13723_/ZN (NOR2_X1)
+   0.0161    2.7836 v _13762_/ZN (NOR3_X1)
+   0.1284    2.9121 v _13763_/ZN (OR4_X1)
+   0.0851    2.9972 v _13764_/ZN (OR3_X1)
+   0.0823    3.0795 ^ _13765_/ZN (NOR4_X1)
+   0.0315    3.1110 v _13767_/ZN (AOI221_X1)
+   0.0397    3.1507 v wire521/Z (BUF_X2)
+   0.0787    3.2293 ^ _13940_/ZN (OAI33_X1)
+   0.0423    3.2717 ^ _13941_/ZN (AND2_X1)
+   0.0150    3.2867 v _13942_/ZN (OAI21_X1)
+   0.0000    3.2867 v lane[1].output_byte[3]$_SDFFE_PN0P_/D (DFF_X1)
+             3.2867   data arrival time
+
+  10.0000   10.0000   clock core (rise edge)
+   0.1605   10.1605   clock network delay (propagated)
+  -0.1000   10.0605   clock uncertainty
+   0.0000   10.0605   clock reconvergence pessimism
+            10.0605 ^ lane[1].output_byte[3]$_SDFFE_PN0P_/CK (DFF_X1)
+  -0.0363   10.0241   library setup time
+            10.0241   data required time
+-------------------------------------------------------------
+            10.0241   data required time
+            -3.2867   data arrival time
+-------------------------------------------------------------
+             6.7374   slack (MET)
+
+
+Startpoint: out_valid$_SDFFE_PN0P_
+            (rising edge-triggered flip-flop clocked by core)
+Endpoint: out_valid$_SDFFE_PN0P_
+          (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock core (rise edge)
+   0.1503    0.1503   clock network delay (propagated)
+   0.0000    0.1503 ^ out_valid$_SDFFE_PN0P_/CK (DFF_X1)
+   0.0862    0.2365 v out_valid$_SDFFE_PN0P_/Q (DFF_X1)
+   0.0138    0.2503 ^ _15016_/ZN (NAND2_X1)
+   0.0134    0.2637 v _15017_/ZN (AOI21_X1)
+   0.0000    0.2638 v out_valid$_SDFFE_PN0P_/D (DFF_X1)
+             0.2638   data arrival time
+
+   0.0000    0.0000   clock core (rise edge)
+   0.1503    0.1503   clock network delay (propagated)
+   0.1000    0.2503   clock uncertainty
+   0.0000    0.2503   clock reconvergence pessimism
+             0.2503 ^ out_valid$_SDFFE_PN0P_/CK (DFF_X1)
+   0.0042    0.2545   library hold time
+             0.2545   data required time
+-------------------------------------------------------------
+             0.2545   data required time
+            -0.2638   data arrival time
+-------------------------------------------------------------
+             0.0093   slack (MET)
+
+
+worst slack max 6.74
+worst slack min 0.01
+tns max 0.00
+Annotated 27956 pin activities.
+vcd         27956
+unannotated     2
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           2.248464e-04 1.164656e-05 2.611619e-05 2.626091e-04  32.7%
+Combinational        6.893453e-05 8.821493e-05 2.084699e-04 3.656194e-04  45.5%
+Clock                7.888727e-05 9.298135e-05 2.883524e-06 1.747521e-04  21.8%
+Macro                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                3.726691e-04 1.928430e-04 2.374713e-04 8.029834e-04 100.0%
