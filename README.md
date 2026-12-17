@@ -1,8 +1,9 @@
-# SiliconLens · EDA Analysis Toolkit
+# ![SiliconLens · EDA Analysis Toolkit · 11 source repositories](docs/overview.svg)
 
-[![SiliconLens CI](https://github.com/Nitishkumar-eng/SiliconLens-EDA-Analysis-Toolkit/actions/workflows/verify.yml/badge.svg)](https://github.com/Nitishkumar-eng/SiliconLens-EDA-Analysis-Toolkit/actions/workflows/verify.yml)
-[![MIT](https://img.shields.io/badge/license-MIT-087f70)](LICENSE)
-[![Python](https://img.shields.io/badge/python-3.10%2B-214869)](pyproject.toml)
+[![SiliconLens CI](https://github.com/Nitishkumar-eng/SiliconLens-EDA-Analysis-Toolkit/actions/workflows/verify.yml/badge.svg)](https://github.com/Nitishkumar-eng/SiliconLens-EDA-Analysis-Toolkit/actions/workflows/verify.yml) [![MIT](https://img.shields.io/badge/license-MIT-087f70)](LICENSE) [![Python](https://img.shields.io/badge/python-3.10%2B-214869)](pyproject.toml)
+
+**[See which PPA comparisons the toolkit rejects](#what-the-example-reveals)**  
+[Import a design](#add-a-design) · [Quick start](#quick-start) · [Engineering portfolio](https://github.com/Nitishkumar-eng)
 
 SiliconLens turns digital implementation and verification reports into a searchable engineering review. It checks whether two runs are comparable, locates timing violations and records the evidence behind each decision.
 
